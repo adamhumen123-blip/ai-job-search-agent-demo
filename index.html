@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CareerPilot AI — conversational job discovery and application document assistant demo." />
+  <title>CareerPilot AI — Job Search Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div>
+          <div class="brand-name">CareerPilot</div>
+          <div class="brand-subtitle">AI Job Agent</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span>Dashboard</button>
+        <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span>Discover Jobs <span class="nav-badge" id="newJobsBadge">6</span></button>
+        <button class="nav-item" data-view="agent"><span class="nav-icon">✦</span>Preference Agent</button>
+        <button class="nav-item" data-view="documents"><span class="nav-icon">▤</span>My Documents</button>
+        <button class="nav-item" data-view="applications"><span class="nav-icon">✓</span>Applications</button>
+      </nav>
+
+      <div class="sidebar-section-label">AUTOMATION</div>
+      <div class="automation-card">
+        <div class="automation-row">
+          <span class="pulse-dot"></span>
+          <div>
+            <strong>Daily scan active</strong>
+            <small>Runs every 24 hours</small>
+          </div>
+          <label class="switch" title="Enable or disable daily scan">
+            <input type="checkbox" id="automationToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="next-scan">
+          <span>Next scan</span>
+          <strong id="nextScanText">18h 42m</strong>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">AS</div>
+        <div class="profile-copy">
+          <strong>Alex Smith</strong>
+          <small>Product & AI Strategy</small>
+        </div>
+        <button class="icon-btn" aria-label="Profile settings">⋯</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div>
+          <p class="eyebrow">SUNDAY, JULY 12</p>
+          <h1 id="pageTitle">Good morning, Alex</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="secondary-btn" id="openPreferencesBtn">⚙ Search preferences</button>
+          <button class="primary-btn" id="runScanBtn"><span>↻</span> Run job scan</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="hero-card">
+          <div>
+            <div class="hero-kicker"><span class="sparkle">✦</span> Your AI agent found new opportunities</div>
+            <h2>6 new roles match your profile</h2>
+            <p>CareerPilot reviewed 148 new listings and shortlisted the strongest opportunities based on your preferences, experience and feedback.</p>
+            <div class="hero-actions">
+              <button class="white-btn" id="reviewMatchesBtn">Review matches <span>→</span></button>
+              <button class="ghost-btn" id="explainSearchBtn">See how I searched</button>
+            </div>
+          </div>
+          <div class="agent-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="ai-core"><span>✦</span><small>AI</small></div>
+            <div class="source-chip source-one">G</div>
+            <div class="source-chip source-two">L</div>
+            <div class="source-chip source-three">R</div>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue">⌕</div>
+            <div><span>Jobs reviewed</span><strong id="jobsReviewedStat">148</strong><small>Across 5 sources</small></div>
+            <div class="trend">+24 today</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon violet">✦</div>
+            <div><span>Strong matches</span><strong id="strongMatchesStat">6</strong><small>80% match or higher</small></div>
+            <div class="trend">Top 4%</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green">▤</div>
+            <div><span>Application packs</span><strong id="packsStat">3</strong><small>Ready for review</small></div>
+            <div class="trend">2 new</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon amber">✓</div>
+            <div><span>Applications</span><strong id="applicationsStat">8</strong><small>Tracked this month</small></div>
+            <div class="trend">25% response</div>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel jobs-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">TODAY'S BEST MATCHES</p>
+                <h3>Recommended for you</h3>
+              </div>
+              <div class="header-tools">
+                <div class="search-box"><span>⌕</span><input id="jobSearchInput" placeholder="Search matches" /></div>
+                <button class="text-btn" id="viewAllJobsBtn">View all →</button>
+              </div>
+            </div>
+            <div class="filter-row" id="filterRow">
+              <button class="filter-chip active" data-filter="all">All matches</button>
+              <button class="filter-chip" data-filter="remote">Remote</button>
+              <button class="filter-chip" data-filter="salary">$140k+</button>
+              <button class="filter-chip" data-filter="new">New today</button>
+            </div>
+            <div class="job-list" id="jobList"></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel agent-panel">
+              <div class="agent-panel-header">
+                <div class="mini-agent">✦</div>
+                <div><p class="eyebrow">PREFERENCE AGENT</p><h3>Refine your search</h3></div>
+                <span class="online-pill">● Online</span>
+              </div>
+              <div class="chat" id="chatMessages">
+                <div class="message assistant">
+                  <div class="message-avatar">✦</div>
+                  <div class="bubble">I’m searching for senior product and AI strategy roles that are remote or hybrid, with compensation above $140k. Tell me what you’d like to change.</div>
+                </div>
+              </div>
+              <div class="quick-prompts">
+                <button data-prompt="Also include program manager roles">+ Add job title</button>
+                <button data-prompt="Exclude staffing agencies">− Add exclusion</button>
+                <button data-prompt="Prioritize healthcare technology companies">◎ Focus industry</button>
+              </div>
+              <form class="chat-input" id="chatForm">
+                <input id="chatInput" autocomplete="off" placeholder="Tell the agent what to change…" />
+                <button type="submit" aria-label="Send message">↑</button>
+              </form>
+            </section>
+
+            <section class="panel profile-panel">
+              <div class="panel-header compact"><div><p class="eyebrow">YOUR SEARCH PROFILE</p><h3>What the agent knows</h3></div><button class="icon-btn" id="editProfileBtn">✎</button></div>
+              <div class="profile-meter">
+                <div class="meter-ring"><span id="profileScore">86%</span></div>
+                <div><strong>Profile strength</strong><small>Upload one more cover letter to improve voice matching.</small></div>
+              </div>
+              <div class="preference-tags" id="preferenceTags"></div>
+              <button class="upload-btn" id="uploadShortcut">＋ Upload resume or cover letter</button>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel documents-panel">
+          <div class="panel-header">
+            <div><p class="eyebrow">APPLICATION STUDIO</p><h3>Documents in your voice</h3></div>
+            <label class="primary-btn upload-label">＋ Upload documents<input type="file" id="documentUpload" accept=".pdf,.doc,.docx,.txt,.md" multiple hidden /></label>
+          </div>
+          <div class="document-grid" id="documentGrid"></div>
+        </section>
+
+        <section class="panel applications-panel">
+          <div class="panel-header">
+            <div><p class="eyebrow">APPLICATION TRACKER</p><h3>Recent activity</h3></div>
+            <button class="text-btn" id="addManualApplication">+ Add manually</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Role</th><th>Company</th><th>Match</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+              <tbody id="applicationTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="jobModal" aria-hidden="true">
+    <div class="modal job-modal-content" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle">
+      <button class="modal-close" data-close="jobModal">×</button>
+      <div id="jobModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="preferencesModal" aria-hidden="true">
+    <div class="modal preferences-modal-content" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle">
+      <button class="modal-close" data-close="preferencesModal">×</button>
+      <p class="eyebrow">SEARCH PROFILE</p>
+      <h2 id="preferencesTitle">Edit agent preferences</h2>
+      <form id="preferencesForm" class="preferences-form">
+        <label>Target roles<input id="prefRoles" /></label>
+        <label>Preferred locations<input id="prefLocations" /></label>
+        <label>Minimum salary<input id="prefSalary" type="number" min="0" step="5000" /></label>
+        <label>Priority industries<input id="prefIndustries" /></label>
+        <label>Skills to prioritize<input id="prefSkills" /></label>
+        <label>Exclude<input id="prefExclusions" /></label>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="prefRemote" /> Remote</label>
+          <label><input type="checkbox" id="prefHybrid" /> Hybrid</label>
+        </div>
+        <button class="primary-btn full" type="submit">Save and rescore jobs</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="scanModal" aria-hidden="true">
+    <div class="modal scan-modal-content" role="dialog" aria-modal="true">
+      <div class="scan-animation"><div class="scan-ring"></div><div class="mini-agent large">✦</div></div>
+      <p class="eyebrow">LIVE AUTOMATION DEMO</p>
+      <h2 id="scanTitle">Searching connected sources…</h2>
+      <p id="scanStatus">Preparing your preference profile</p>
+      <div class="scan-progress"><span id="scanProgress"></span></div>
+      <div class="source-status-list" id="sourceStatusList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="documentModal" aria-hidden="true">
+    <div class="modal document-modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="documentModal">×</button>
+      <div id="documentModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
